@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Deduplication</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Video Deduplication Tool</h1>
+        <div class="upload-form">
+            <form method="post" enctype="multipart/form-data">
+                <div class="drop-zone">
+                    <input type="file" name="files[]" multiple accept="video/*" id="file-input" required>
+                    <label for="file-input">
+                        <div class="drop-zone-text">
+                            <span class="icon">📁</span>
+                            <p>Drop videos here or click to upload</p>
+                            <p class="small">Supports MP4, AVI, MOV</p>
+                        </div>
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Analyze Videos</button>
+            </form>
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+upload
